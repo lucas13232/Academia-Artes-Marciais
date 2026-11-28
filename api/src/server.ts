@@ -1,3 +1,4 @@
+import "./config/zod.js";
 import express, { type Request, type Response, type NextFunction } from "express";
 import dotenv from "dotenv";
 import cors from "cors";

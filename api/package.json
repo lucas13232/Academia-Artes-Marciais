@@ -4,12 +4,15 @@
   "description": "",
   "main": "index.js",
   "scripts": {
-    "test": "echo \"Error: no test specified\" && exit 1",
+    "dev": "tsx watch src/server.ts",
+    "build": "tsc",
+    "start": "node dist/server.js",
     "postinstall": "prisma skills sync || exit 0"
   },
   "keywords": [],
   "type": "module",
   "devDependencies": {
+    "@academia/shared": "^1.0.0",
     "@types/bcrypt": "^6.0.0",
     "@types/bcryptjs": "^2.4.6",
     "@types/cors": "^2.8.19",
@@ -17,6 +20,7 @@
     "@types/node": "^26.6.6",
     "@types/pg": "^8.23.1",
     "@types/swagger-ui-express": "^4.1.8",
+    "zod": "^4.6.7",
     "prisma": "^7.1.0",
     "tsx": "^4.23.15",
     "typescript": "^7.0.2"

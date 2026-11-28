@@ -4,17 +4,22 @@ import {
   extendZodWithOpenApi,
 } from "@asteasolutions/zod-to-openapi";
 import { z, type ZodType, type ZodObject } from "zod";
-import { alunoSchema } from "@academia/shared/scr/aluno";
-import { instrutorSchema } from "@academia/shared/scr/instrutor"
+
+extendZodWithOpenApi(z);
+
+
+import { alunoSchema } from "@academia/shared/src/aluno.js";
+import { instrutorSchema } from "@academia/shared/src/instrutor.js";
 import {
   cadastroSecretarioSchema,
   secretarioSchema,
-} from "@academia/shared/scr/secretario";
-import { turmaSchema, turmaFiltroSchema } from "@academia/shared/scr/turma";
-import { presencaSchema, presencaFiltroSchema } from "@academia/shared/scr/presenca";
-import { loginSchema } from "@academia/shared/scr/auth";
-
-extendZodWithOpenApi(z);
+} from "@academia/shared/src/secretario.js";
+import { turmaSchema, turmaFiltroSchema } from "@academia/shared/src/turma.js";
+import {
+  presencaSchema,
+  presencaFiltroSchema,
+} from "@academia/shared/src/presenca.js";
+import { loginSchema } from "@academia/shared/src/auth.js";
 
 export const registry = new OpenAPIRegistry();
 
@@ -51,6 +56,7 @@ function registrarCrud({
   schemaCadastro?: ZodType;
   queryFiltros?: ZodObject<any>;
 }) {
+  
   const model = registry.register(
     nomeModelo,
     (schema as any).extend({ id: z.number().openapi({ example: 1 }) })
@@ -125,15 +131,17 @@ function registrarCrud({
 // -------------------------------------------------------------
 // 2. Registro declarativo de cada recurso (1 chamada por CRUD!)
 // -------------------------------------------------------------
+
+
 registrarCrud({
-  tag: "alunos",
+  tag: "Alunos",
   path: "/alunos",
   nomeModelo: "aluno",
   schema: alunoSchema,
 });
 
 registrarCrud({
-  tag: "Médicos",
+  tag: "Instrutores",
   path: "/instrutors",
   nomeModelo: "instrutor",
   schema: instrutorSchema,
@@ -148,7 +156,7 @@ const secretarioModel = registrarCrud({
 });
 
 registrarCrud({
-  tag: "turmas",
+  tag: "Turmas",
   path: "/turmas",
   nomeModelo: "turma",
   schema: turmaSchema,

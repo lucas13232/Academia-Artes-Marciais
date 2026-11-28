@@ -24,19 +24,28 @@ export async function findById(id: number) {
 
 
 export async function create(data: {
-  diasSemana: string;
   horario: string;
   modalidade: string;
+  diasSemana: string;
   instrutorId: number;
-
+  alunoIds: number[];
 }) {
   return await prisma.turma.create({
-    data,
+    data: {
+      horario: data.horario,
+      modalidade: data.modalidade,
+      diasSemana: data.diasSemana,
+      instrutorId: data.instrutorId,
+
+      alunos: {
+        connect: data.alunoIds.map((id) => ({ id })),
+      },
+    },
     include: {
       instrutor: true,
+      alunos: true,
     },
   });
-
 }
 
 export async function update(
@@ -46,13 +55,25 @@ export async function update(
     horario: string;
     modalidade:string;
     instrutorId: number;
+    alunoIds: number[];
+    
   },
 ) {
   return await prisma.turma.update({
     where: { id },
-    data,
+    data: {
+      horario: data.horario,
+      modalidade: data.modalidade,
+      diasSemana: data.diasSemana,
+      instrutorId: data.instrutorId,
+
+      alunos: {
+        connect: data.alunoIds.map((id) => ({ id })),
+      },
+    },
     include: {
       instrutor: true,
+      alunos: true,
     },
   });
 

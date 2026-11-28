@@ -1,5 +1,6 @@
 import { z } from "zod";
 import type { Instrutor } from "./instrutor.js"
+import type { Aluno } from "./aluno.js";
 
 
 export const turmaSchema = z.object({
@@ -28,13 +29,18 @@ export const turmaSchema = z.object({
         .positive("O ID do instrutor deve ser maior que zero")
         .meta({ example: 1 }),
 
+    alunoIds: z
+        .array(z.number().int().positive())
+        .min(1, "Selecione pelo menos um aluno"),
+
   
 });
 
-export type TurmaInput = z.infer<typeof turmaSchema>;
+export type TurmaInput = z.input<typeof turmaSchema>;
+export type TurmaOutput = z.output<typeof turmaSchema>;
 
 // Formato que a API devolve: a Turma já vem com o instrutor e o aluno dentro
-export type Turma = TurmaInput & { id: number; instrutor: Instrutor };
+export type Turma = TurmaInput & { id: number; instrutor: Instrutor; alunos: Aluno[]};
 
 // Schema para os filtros opcionais de Turma na listagem
 export const turmaFiltroSchema = z.object({
