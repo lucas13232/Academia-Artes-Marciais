@@ -1,7 +1,7 @@
 import type { ReactNode } from 'react'
 import { AppShell, Avatar, Box, Burger, Button, Group, NavLink, Stack, Text, ThemeIcon } from '@mantine/core'
 import { useDisclosure } from '@mantine/hooks'
-import { IconCalendarEvent, IconLogout, IconStethoscope, IconUsers } from '@tabler/icons-react'
+import { IconCalendarEvent, IconLogout, IconUsers } from '@tabler/icons-react'
 
 type Props = {
   nome: string
@@ -35,9 +35,7 @@ export function MenuLateral({ nome, onSair, pagina, onTrocarPagina, children }: 
 
       <AppShell.Navbar bg="#e71c1c" c="white" p="md" withBorder={false}>
         <Group gap="sm" mb={32} visibleFrom="sm">
-          <ThemeIcon size={36} radius="md" color="blue">
-            <IconStethoscope size={20} />
-          </ThemeIcon>
+          
           <Text fw={700} fz="lg">Academia</Text>
         </Group>
 

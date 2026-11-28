@@ -91,7 +91,7 @@ export function TurmasPage() {
               <Table.Th>Dias da semana</Table.Th>
               <Table.Th>Horario</Table.Th>
               <Table.Th>Instrutor</Table.Th>
-              <Table.Th>Alunos</Table.Th>
+              <Table.Th>Modalidade</Table.Th>
               <Table.Th></Table.Th>
             </Table.Tr>
           </Table.Thead>
@@ -103,7 +103,9 @@ export function TurmasPage() {
                   {turma.horario}
                 </Table.Td>
                 <Table.Td>{turma.instrutor.nome}</Table.Td>
-                <Table.Td>{}</Table.Td>
+                <Table.Td>
+                  {turma.modalidade}
+                </Table.Td>
                 <Table.Td>
                   <Group gap={4} justify="flex-end" wrap="nowrap">
                     <ActionIcon
